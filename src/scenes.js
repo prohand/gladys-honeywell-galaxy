@@ -1,41 +1,73 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
+// Scene actions (manifest `scene_actions`, Gladys 5.1+).
 //
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
+// Each handler receives the RESOLVED fields (a `"source": "devices"` field is
+// the chosen device external id) and resolves the declared `outputs`. A panel
+// refusing an order is an output (`accepted: false`): a scene action is never
+// a condition, the scene author gates the next actions on it. A missing
+// configuration, a disabled control or an unreachable panel throws: the scene
+// logs the failure of this action and goes on.
 //
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// The scene TRIGGERS are fired by the panel runtime (src/galaxy/panel.js) on
+// the transitions it reads; never as a consequence of these actions directly.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { findDevice } from './devices/index.js';
+import { GALAXY_ERRORS } from './galaxy/client.js';
+import { AREA_ACTIONS } from './galaxy/sia.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+/** Run an order; a refusal by the panel resolves false instead of throwing. */
+async function accepted(order) {
+  try {
+    await order();
+    return true;
+  } catch (err) {
+    if (err.code === GALAXY_ERRORS.REJECTED) {
+      return false;
+    }
+    throw err;
+  }
+}
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  async set_area_mode(gladys, { fields, config, panel }) {
+    logger.info(`Scene action set_area_mode <- ${fields.device ?? 'all'} ${fields.mode}`);
+    if (AREA_ACTIONS[fields.mode] === undefined) {
+      throw new Error(`Unknown mode: ${fields.mode}`);
+    }
+    let area = 0; // every group
+    if (fields.device) {
+      const found = findDevice(gladys, config, fields.device);
+      if (found?.kind !== 'area') {
+        throw new Error('The chosen device is not a Galaxy group');
+      }
+      area = found.area.number;
+    }
+    return { accepted: await accepted(() => panel.areaAction(area, fields.mode)) };
+  },
+
+  async omit_zone(gladys, { fields, config, panel }) {
+    logger.info(`Scene action omit_zone <- ${fields.device} ${fields.omit}`);
+    const found = findDevice(gladys, config, fields.device);
+    if (found?.kind !== 'zone') {
+      throw new Error('The chosen device is not a Galaxy zone');
+    }
+    const omit = fields.omit !== false;
+    return { accepted: await accepted(() => panel.omitZone(found.zone.number, omit)) };
+  },
+
+  async refresh_status(gladys, { panel }) {
+    logger.info('Scene action refresh_status');
+    await panel.poll();
+    const summary = panel.summary();
+    return {
+      reachable: summary.reachable === true,
+      armed_areas: summary.armedAreas,
+      alarm_areas: summary.alarmAreas,
+      open_zones: summary.openZones,
+    };
   },
 };

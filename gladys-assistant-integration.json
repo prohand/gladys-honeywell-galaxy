@@ -3,177 +3,632 @@
   "type": "device",
   "name": "Honeywell Galaxy",
   "description": {
-    "en": "Centrales Galaxy Dimension",
-    "fr": "Intégration Honeywell Galaxy pour Gladys Assistant.",
-    "de": "Honeywell Galaxy-Integration für Gladys Assistant.",
-    "es": "Integración de Honeywell Galaxy para Gladys Assistant."
+    "en": "Honeywell Galaxy Dimension alarm panels on the local network: groups, zones, arming.",
+    "fr": "Centrales d'alarme Honeywell Galaxy Dimension en local : groupes, zones, mise en service.",
+    "de": "Honeywell Galaxy Dimension Alarmzentralen lokal: Gruppen, Zonen, Scharfschaltung.",
+    "es": "Centrales de alarma Honeywell Galaxy Dimension en local: grupos, zonas y armado."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-honeywell-galaxy:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-honeywell-galaxy/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Before you start",
+        "fr": "Avant de commencer",
+        "de": "Bevor Sie beginnen",
+        "es": "Antes de empezar"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The panel needs a Galaxy Ethernet module (E080). With your installer or the RSS software: SIA level 4, encryption off on the module, and a 'remote' user whose 6-digit code you enter below. Gladys connects to the module on TCP port 10005.",
+        "fr": "La centrale doit avoir un module Ethernet Galaxy (E080). Avec votre installateur ou le logiciel RSS : SIA niveau 4, chiffrement désactivé sur le module, et un utilisateur « distant » dont vous saisissez le code à 6 chiffres ci-dessous. Gladys se connecte au module sur le port TCP 10005.",
+        "de": "Die Zentrale braucht ein Galaxy-Ethernet-Modul (E080). Mit Ihrem Errichter oder der RSS-Software: SIA-Level 4, Verschlüsselung am Modul aus und ein Benutzer „Fernzugriff“, dessen 6-stelligen Code Sie unten eingeben. Gladys verbindet sich über TCP-Port 10005 mit dem Modul.",
+        "es": "La central necesita un módulo Ethernet Galaxy (E080). Con su instalador o el software RSS: SIA nivel 4, cifrado desactivado en el módulo y un usuario «remoto» cuyo código de 6 cifras introduce abajo. Gladys se conecta al módulo por el puerto TCP 10005."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Ethernet module address",
+        "fr": "Adresse du module Ethernet",
+        "de": "Adresse des Ethernet-Moduls",
+        "es": "Dirección del módulo Ethernet"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address of the Galaxy Ethernet module on your network.",
+        "fr": "Adresse IP du module Ethernet Galaxy sur votre réseau.",
+        "de": "IP-Adresse des Galaxy-Ethernet-Moduls in Ihrem Netzwerk.",
+        "es": "Dirección IP del módulo Ethernet Galaxy en su red."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Control port",
+        "fr": "Port de commande",
+        "de": "Steuerport",
+        "es": "Puerto de control"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "SIA level 4 port of the module (10005 unless your installer changed it).",
+        "fr": "Port SIA niveau 4 du module (10005 sauf si votre installateur l'a changé).",
+        "de": "SIA-Level-4-Port des Moduls (10005, sofern nicht geändert).",
+        "es": "Puerto SIA nivel 4 del módulo (10005 salvo cambio del instalador)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 10005,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "remote_code",
+      "type": "secret",
+      "label": {
+        "en": "Remote code",
+        "fr": "Code distant",
+        "de": "Fernzugriffscode",
+        "es": "Código remoto"
+      },
+      "description": {
+        "en": "6-digit code of the 'remote' user programmed in the panel.",
+        "fr": "Code à 6 chiffres de l'utilisateur « distant » programmé dans la centrale.",
+        "de": "6-stelliger Code des in der Zentrale programmierten Fernzugriff-Benutzers.",
+        "es": "Código de 6 cifras del usuario «remoto» programado en la central."
+      },
+      "required": true
+    },
+    {
+      "key": "account",
+      "type": "string",
+      "label": {
+        "en": "Account number",
+        "fr": "Numéro de compte",
+        "de": "Kundennummer",
+        "es": "Número de abonado"
+      },
+      "description": {
+        "en": "Account (client) number of the panel, as set in the module transmission settings. It identifies the panel's devices in Gladys: do not change it afterwards.",
+        "fr": "Numéro de compte (code client) de la centrale, tel que réglé dans la transmission du module. Il identifie les appareils de la centrale dans Gladys : ne le changez plus ensuite.",
+        "de": "Kundennummer der Zentrale, wie in den Übertragungseinstellungen des Moduls. Sie identifiziert die Geräte in Gladys: später nicht mehr ändern.",
+        "es": "Número de abonado de la central, tal como figura en la transmisión del módulo. Identifica los dispositivos en Gladys: no lo cambie después."
+      },
+      "placeholder": {
+        "en": "e.g. 123456",
+        "fr": "ex. 123456",
+        "de": "z. B. 123456",
+        "es": "p. ej. 123456"
+      },
+      "required": true
+    },
+    {
+      "key": "devices_section",
+      "type": "section",
+      "label": {
+        "en": "Groups and zones",
+        "fr": "Groupes et zones",
+        "de": "Gruppen und Zonen",
+        "es": "Grupos y zonas"
+      },
+      "description": {
+        "en": "List the groups (1 to 32, or A1 to D8) and the zones (4-digit numbers, e.g. 1001) to show in Gladys, separated by commas. Add a name after '=', and for a zone its kind after ':' (motion, door, smoke or leak).",
+        "fr": "Listez les groupes (1 à 32, ou A1 à D8) et les zones (numéros à 4 chiffres, ex. 1001) à afficher dans Gladys, séparés par des virgules. Ajoutez un nom après « = » et, pour une zone, son type après « : » (motion, door, smoke ou leak).",
+        "de": "Listen Sie die Gruppen (1 bis 32 oder A1 bis D8) und Zonen (4-stellig, z. B. 1001) für Gladys auf, durch Kommas getrennt. Einen Namen nach „=“ angeben, bei einer Zone die Art nach „:“ (motion, door, smoke oder leak).",
+        "es": "Indique los grupos (1 a 32, o A1 a D8) y las zonas (números de 4 cifras, p. ej. 1001) que mostrar en Gladys, separados por comas. Añada un nombre tras «=» y, para una zona, su tipo tras «:» (motion, door, smoke o leak)."
+      }
+    },
+    {
+      "key": "areas",
+      "type": "string",
+      "label": {
+        "en": "Groups",
+        "fr": "Groupes",
+        "de": "Gruppen",
+        "es": "Grupos"
+      },
+      "placeholder": {
+        "en": "e.g. 1=House, 2=Garage",
+        "fr": "ex. 1=Maison, 2=Garage",
+        "de": "z. B. 1=Haus, 2=Garage",
+        "es": "p. ej. 1=Casa, 2=Garaje"
+      },
+      "required": false,
+      "default": "1"
+    },
+    {
+      "key": "zones",
+      "type": "string",
+      "label": {
+        "en": "Zones",
+        "fr": "Zones",
+        "de": "Zonen",
+        "es": "Zonas"
+      },
+      "placeholder": {
+        "en": "e.g. 1001=Front door:door, 1002=Hall",
+        "fr": "ex. 1001=Porte d'entrée:door, 1002=Couloir",
+        "de": "z. B. 1001=Haustür:door, 1002=Flur",
+        "es": "p. ej. 1001=Puerta:door, 1002=Pasillo"
+      },
+      "required": false
+    },
+    {
+      "key": "allow_control",
+      "type": "boolean",
+      "label": {
+        "en": "Allow arming and disarming from Gladys",
+        "fr": "Autoriser la mise en et hors service depuis Gladys",
+        "de": "Scharf- und Unscharfschalten über Gladys erlauben",
+        "es": "Permitir armar y desarmar desde Gladys"
+      },
+      "description": {
+        "en": "Off: Gladys only reads the panel. On: the groups, the scenes and the widget can arm, disarm and reset it.",
+        "fr": "Désactivé : Gladys lit seulement la centrale. Activé : les groupes, les scènes et le widget peuvent l'armer, la désarmer et l'acquitter.",
+        "de": "Aus: Gladys liest die Zentrale nur. An: Gruppen, Szenen und Widget können sie scharf-, unscharfschalten und rücksetzen.",
+        "es": "Desactivado: Gladys solo lee la central. Activado: los grupos, las escenas y el widget pueden armarla, desarmarla y rearmarla."
+      },
+      "required": false,
+      "default": false
+    },
+    {
+      "key": "poll_interval",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the panel is read, in seconds.",
+        "fr": "Fréquence de lecture de la centrale, en secondes.",
+        "de": "Wie oft die Zentrale gelesen wird, in Sekunden.",
+        "es": "Frecuencia de lectura de la central, en segundos."
+      },
+      "required": false,
+      "default": 10,
+      "min": 5,
+      "max": 300
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "area_alarm",
+      "label": {
+        "en": "Galaxy alarm triggered",
+        "fr": "Alarme Galaxy déclenchée",
+        "de": "Galaxy-Alarm ausgelöst",
+        "es": "Alarma Galaxy disparada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A group of the panel went into alarm.",
+        "fr": "Un groupe de la centrale est passé en alarme.",
+        "de": "Eine Gruppe der Zentrale ist in Alarm gegangen.",
+        "es": "Un grupo de la central ha entrado en alarma."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Group", "fr": "Groupe", "de": "Gruppe", "es": "Grupo" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "area",
+          "type": "string",
+          "label": {
+            "en": "Group number",
+            "fr": "Numéro du groupe",
+            "de": "Gruppennummer",
+            "es": "Número del grupo"
+          }
         },
         {
-          "key": "target",
+          "key": "area_name",
+          "type": "string",
+          "label": {
+            "en": "Group name",
+            "fr": "Nom du groupe",
+            "de": "Gruppenname",
+            "es": "Nombre del grupo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "area_mode_changed",
+      "label": {
+        "en": "Galaxy arming mode changed",
+        "fr": "Mode de la centrale Galaxy changé",
+        "de": "Galaxy-Schaltzustand geändert",
+        "es": "Modo de armado Galaxy cambiado"
+      },
+      "description": {
+        "en": "A group was armed, part armed or disarmed (keypad, badge, Gladys...).",
+        "fr": "Un groupe a été armé, armé en partiel ou désarmé (clavier, badge, Gladys...).",
+        "de": "Eine Gruppe wurde scharf, teilscharf oder unscharf geschaltet (Bedienteil, Chip, Gladys...).",
+        "es": "Un grupo se ha armado, armado parcialmente o desarmado (teclado, llavero, Gladys...)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Group", "fr": "Groupe", "de": "Gruppe", "es": "Grupo" }
+        },
+        {
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Zustand",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "set",
+              "label": { "en": "Armed", "fr": "Armé", "de": "Scharf", "es": "Armado" }
+            },
+            {
+              "value": "part_set",
+              "label": {
+                "en": "Part armed",
+                "fr": "Armé partiel",
+                "de": "Teilscharf",
+                "es": "Armado parcial"
+              }
+            },
+            {
+              "value": "unset",
+              "label": { "en": "Disarmed", "fr": "Désarmé", "de": "Unscharf", "es": "Desarmado" }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Zustand",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Zustand",
+            "es": "Modo anterior"
+          }
+        },
+        {
+          "key": "area",
+          "type": "string",
+          "label": {
+            "en": "Group number",
+            "fr": "Numéro du groupe",
+            "de": "Gruppennummer",
+            "es": "Número del grupo"
+          }
+        },
+        {
+          "key": "area_name",
+          "type": "string",
+          "label": {
+            "en": "Group name",
+            "fr": "Nom du groupe",
+            "de": "Gruppenname",
+            "es": "Nombre del grupo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "panel_connection_changed",
+      "label": {
+        "en": "Galaxy panel connection changed",
+        "fr": "Connexion à la centrale Galaxy changée",
+        "de": "Verbindung zur Galaxy-Zentrale geändert",
+        "es": "Conexión con la central Galaxy cambiada"
+      },
+      "description": {
+        "en": "The panel stopped answering, or answers again.",
+        "fr": "La centrale ne répond plus, ou répond de nouveau.",
+        "de": "Die Zentrale antwortet nicht mehr oder wieder.",
+        "es": "La central ha dejado de responder o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "status",
+          "type": "multi_select",
+          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" },
+          "options": [
+            {
+              "value": "offline",
+              "label": {
+                "en": "Unreachable",
+                "fr": "Injoignable",
+                "de": "Nicht erreichbar",
+                "es": "Inaccesible"
+              }
+            },
+            {
+              "value": "online",
+              "label": {
+                "en": "Connected",
+                "fr": "Connectée",
+                "de": "Verbunden",
+                "es": "Conectada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": { "en": "Reason", "fr": "Raison", "de": "Grund", "es": "Motivo" }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_area_mode",
+      "label": {
+        "en": "Arm or disarm the Galaxy",
+        "fr": "Armer ou désarmer la Galaxy",
+        "de": "Galaxy scharf/unscharf schalten",
+        "es": "Armar o desarmar la Galaxy"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Arm, part arm, disarm or reset one group, or all of them. Needs the control enabled.",
+        "fr": "Arme, arme en partiel, désarme ou acquitte un groupe, ou tous. Nécessite la commande activée.",
+        "de": "Eine oder alle Gruppen scharf, teilscharf, unscharf schalten oder rücksetzen. Steuerung muss aktiv sein.",
+        "es": "Arma, arma parcialmente, desarma o rearma un grupo, o todos. Requiere el control activado."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Group (empty: all)",
+            "fr": "Groupe (vide : tous)",
+            "de": "Gruppe (leer: alle)",
+            "es": "Grupo (vacío: todos)"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": { "en": "Order", "fr": "Ordre", "de": "Befehl", "es": "Orden" },
+          "required": true,
+          "options": [
+            {
+              "value": "set",
+              "label": { "en": "Arm", "fr": "Armer", "de": "Scharf", "es": "Armar" }
+            },
+            {
+              "value": "part_set",
+              "label": {
+                "en": "Part arm",
+                "fr": "Armer en partiel",
+                "de": "Teilscharf",
+                "es": "Armado parcial"
+              }
+            },
+            {
+              "value": "force_set",
+              "label": {
+                "en": "Force arm",
+                "fr": "Armer en forcé",
+                "de": "Zwangsscharf",
+                "es": "Armado forzado"
+              }
+            },
+            {
+              "value": "unset",
+              "label": { "en": "Disarm", "fr": "Désarmer", "de": "Unscharf", "es": "Desarmar" }
+            },
+            {
+              "value": "reset",
+              "label": {
+                "en": "Reset the alarm",
+                "fr": "Acquitter l'alarme",
+                "de": "Alarm rücksetzen",
+                "es": "Rearmar la alarma"
+              }
+            },
+            {
+              "value": "abort",
+              "label": {
+                "en": "Abort arming",
+                "fr": "Annuler la mise en service",
+                "de": "Scharfschaltung abbrechen",
+                "es": "Cancelar el armado"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "accepted",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Accepted by the panel",
+            "fr": "Accepté par la centrale",
+            "de": "Von der Zentrale angenommen",
+            "es": "Aceptado por la central"
+          }
+        }
+      ]
+    },
+    {
+      "key": "omit_zone",
+      "label": {
+        "en": "Omit a Galaxy zone",
+        "fr": "Exclure une zone Galaxy",
+        "de": "Galaxy-Zone sperren",
+        "es": "Anular una zona Galaxy"
+      },
+      "description": {
+        "en": "Omit (bypass) a zone for the next arming, or reinstate it. Needs the control enabled.",
+        "fr": "Exclut une zone pour la prochaine mise en service, ou la réintègre. Nécessite la commande activée.",
+        "de": "Sperrt eine Zone für die nächste Scharfschaltung oder hebt die Sperre auf. Steuerung muss aktiv sein.",
+        "es": "Anula una zona para el próximo armado, o la restablece. Requiere el control activado."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Zone", "fr": "Zone", "de": "Zone", "es": "Zona" },
+          "required": true
+        },
+        {
+          "key": "omit",
+          "type": "boolean",
+          "label": {
+            "en": "Omit (off: reinstate)",
+            "fr": "Exclure (désactivé : réintégrer)",
+            "de": "Sperren (aus: freigeben)",
+            "es": "Anular (desactivado: restablecer)"
+          },
+          "default": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "accepted",
+          "type": "boolean",
+          "label": {
+            "en": "Accepted by the panel",
+            "fr": "Accepté par la centrale",
+            "de": "Von der Zentrale angenommen",
+            "es": "Aceptado por la central"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Read the Galaxy panel",
+        "fr": "Lire la centrale Galaxy",
+        "de": "Galaxy-Zentrale lesen",
+        "es": "Leer la central Galaxy"
+      },
+      "description": {
+        "en": "Read the panel now and give the counts to the next actions.",
+        "fr": "Lit la centrale tout de suite et donne les compteurs aux actions suivantes.",
+        "de": "Liest die Zentrale sofort und gibt die Zähler an die nächsten Aktionen weiter.",
+        "es": "Lee la central ahora y pasa los contadores a las acciones siguientes."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "reachable",
+          "type": "boolean",
+          "label": {
+            "en": "Panel reachable",
+            "fr": "Centrale joignable",
+            "de": "Zentrale erreichbar",
+            "es": "Central accesible"
+          }
+        },
+        {
+          "key": "armed_areas",
+          "type": "number",
+          "label": {
+            "en": "Armed groups",
+            "fr": "Groupes armés",
+            "de": "Scharfe Gruppen",
+            "es": "Grupos armados"
+          }
+        },
+        {
+          "key": "alarm_areas",
+          "type": "number",
+          "label": {
+            "en": "Groups in alarm",
+            "fr": "Groupes en alarme",
+            "de": "Gruppen im Alarm",
+            "es": "Grupos en alarma"
+          }
+        },
+        {
+          "key": "open_zones",
+          "type": "number",
+          "label": {
+            "en": "Open zones",
+            "fr": "Zones ouvertes",
+            "de": "Offene Zonen",
+            "es": "Zonas abiertas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "panel_status",
+      "label": {
+        "en": "Galaxy alarm",
+        "fr": "Alarme Galaxy",
+        "de": "Galaxy-Alarm",
+        "es": "Alarma Galaxy"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Arming mode of each group, alarms, open zones and arming buttons.",
+        "fr": "Mode de chaque groupe, alarmes, zones ouvertes et boutons de mise en service.",
+        "de": "Zustand jeder Gruppe, Alarme, offene Zonen und Schalttasten.",
+        "es": "Modo de cada grupo, alarmas, zonas abiertas y botones de armado."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 20
     }
   ]
 }
