@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1f27"/>
+      <stop offset="1" stop-color="#2c313c"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0413a"/>
+      <stop offset="1" stop-color="#c8161d"/>
+    </linearGradient>
+    <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9e6c9"/>
+      <stop offset="1" stop-color="#8fcfa6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- Faint signal arcs: the local link to the panel -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="18">
+    <circle cx="610" cy="250" r="190"/>
+    <circle cx="610" cy="250" r="250"/>
+  </g>
+  <rect x="0" y="500" width="800" height="34" fill="url(#red)"/>
+
+  <!-- Keypad -->
+  <g transform="translate(470 70)">
+    <rect x="0" y="0" width="220" height="330" rx="26" fill="#eceef2"/>
+    <rect x="10" y="10" width="200" height="310" rx="20" fill="#f8f9fb"/>
+    <rect x="28" y="30" width="164" height="62" rx="8" fill="#39404c"/>
+    <rect x="36" y="38" width="148" height="46" rx="5" fill="url(#lcd)"/>
+    <text x="110" y="70" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="bold" fill="#1d3b29" text-anchor="middle">A1 SET</text>
+    <g fill="#d5d9e0">
+      <rect x="36" y="112" width="40" height="32" rx="8"/>
+      <rect x="90" y="112" width="40" height="32" rx="8"/>
+      <rect x="144" y="112" width="40" height="32" rx="8"/>
+      <rect x="36" y="156" width="40" height="32" rx="8"/>
+      <rect x="90" y="156" width="40" height="32" rx="8"/>
+      <rect x="144" y="156" width="40" height="32" rx="8"/>
+      <rect x="36" y="200" width="40" height="32" rx="8"/>
+      <rect x="90" y="200" width="40" height="32" rx="8"/>
+      <rect x="144" y="200" width="40" height="32" rx="8"/>
+      <rect x="36" y="244" width="40" height="32" rx="8"/>
+      <rect x="90" y="244" width="40" height="32" rx="8"/>
+    </g>
+    <rect x="144" y="244" width="40" height="32" rx="8" fill="url(#red)"/>
+    <circle cx="60" cy="298" r="6" fill="#3ec46d"/>
+    <circle cx="82" cy="298" r="6" fill="#f0413a"/>
+  </g>
+
+  <!-- Shield with a padlock -->
+  <g transform="translate(640 290)">
+    <path d="M0 -70 L62 -46 L62 4 C62 48 32 78 0 92 C-32 78 -62 48 -62 4 L-62 -46 Z" fill="url(#red)" stroke="#1b1f27" stroke-width="8"/>
+    <rect x="-24" y="-6" width="48" height="40" rx="7" fill="#ffffff"/>
+    <path d="M-15 -6 V-20 A15 15 0 0 1 15 -20 V-6" fill="none" stroke="#ffffff" stroke-width="8"/>
+    <circle cx="0" cy="12" r="6" fill="#c8161d"/>
+    <rect x="-2.5" y="12" width="5" height="12" fill="#c8161d"/>
+  </g>
+
+  <!-- Title -->
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+    <text x="56" y="200" font-size="58" font-weight="bold" fill="#ffffff">Honeywell</text>
+    <text x="56" y="268" font-size="58" font-weight="bold" fill="#f0413a">Galaxy</text>
+    <text x="58" y="318" font-size="24" fill="#c9ced8">Galaxy Dimension alarm panels</text>
+    <text x="58" y="352" font-size="24" fill="#c9ced8">Local · SIA level 4</text>
+    <text x="58" y="440" font-size="20" fill="#8e95a3">Gladys Assistant integration</text>
+  </g>
+</svg>

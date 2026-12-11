@@ -1,8 +1,10 @@
 # Honeywell Galaxy
 
-Centrales Galaxy Dimension
+Honeywell Galaxy Dimension alarm panels in Gladys, over the local network: arming mode and alarm of each group, zone states, arming and disarming, scene triggers and actions, dashboard widget.
 
-_Intégration Honeywell Galaxy pour Gladys Assistant._
+_Centrales d'alarme Honeywell Galaxy Dimension dans Gladys, en local._
+
+The integration talks to the panel's Ethernet module in SIA level 4 (TCP port 10005, "remote" user code), like the Home Assistant Galaxy integrations it is modelled on.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
