@@ -1,6 +1,6 @@
 {
   "name": "gladys-honeywell-galaxy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Honeywell Galaxy Dimension alarm panels in Gladys Assistant, over the local network (SIA level 4).",
   "type": "module",
